@@ -1,9 +1,10 @@
-import { LitElement, html, css, nothing } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { HomeAssistant } from '../../types';
 import { LightCardConfig } from './types';
 import { EDITOR_TAG } from './const';
-import { localize } from '../../localize';
+import { editorStyles } from '../../shared/styles/editor-styles';
+import { computeLabel, fireConfigChanged } from '../../utils/editor-helpers';
 
 const SCHEMA = [
   { name: 'entity', required: true, selector: { entity: { domain: 'light' } } },
@@ -21,6 +22,7 @@ const SCHEMA = [
       { name: 'icon_animation', selector: { boolean: {} } },
       { name: 'compact_view', selector: { boolean: {} } },
       { name: 'hide_controls_when_off', selector: { boolean: {} } },
+      { name: 'show_timer', selector: { boolean: {} } },
     ],
   },
 ];
@@ -34,18 +36,10 @@ export class LightCardEditor extends LitElement {
     this._config = config;
   }
 
-  private _computeLabel = (schema: any): string => {
-    const lang = this.hass?.language || 'en';
-    return localize(`editor.${schema.name}`, lang) || schema.name;
-  };
+  private _computeLabel = (schema: any): string => computeLabel(this.hass, schema);
 
   private _valueChanged(ev: CustomEvent): void {
-    const config = ev.detail.value;
-    this.dispatchEvent(new CustomEvent('config-changed', {
-      detail: { config },
-      bubbles: true,
-      composed: true,
-    }));
+    fireConfigChanged(this, ev.detail.value);
   }
 
   render() {
@@ -75,19 +69,7 @@ export class LightCardEditor extends LitElement {
     `;
   }
 
-  static styles = css`
-    :host {
-      display: block;
-      --ha-space-6: 4px;
-    }
-    ha-selector-boolean {
-      display: flex;
-      justify-content: flex-start;
-    }
-    ha-formfield {
-      min-height: 20px;
-    }
-  `;
+  static styles = editorStyles;
 }
 
 declare global {
