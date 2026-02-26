@@ -1,8 +1,15 @@
 import { localize } from '../localize';
 import { CreateScheduleParams } from './scheduler-api';
 
-export function getActionLabel(action: string, lang: string): string {
-  switch (action) {
+export function getActionLabel(action: string, lang: string, service?: string): string {
+  let resolved = action;
+  if (resolved === 'custom' && service) {
+    const parts = service.split('.');
+    if (parts.length === 2) {
+      resolved = parts[1];
+    }
+  }
+  switch (resolved) {
     case 'turn_on':
       return localize('timer.turn_on', lang);
     case 'turn_off':
@@ -10,7 +17,7 @@ export function getActionLabel(action: string, lang: string): string {
     case 'toggle':
       return localize('timer.toggle', lang);
     default:
-      return action;
+      return resolved;
   }
 }
 

@@ -116,7 +116,7 @@ export class TimerDialog extends LitElement {
           (s) => html`
             <div class="active-item">
               <hac-timer-badge .schedule=${s}></hac-timer-badge>
-              <span class="action-text">${getActionLabel(s.action, lang)}</span>
+              <span class="action-text">${getActionLabel(s.action, lang, s.service ?? undefined)}</span>
               <button class="cancel-btn" @click=${() => this._cancelSchedule(s.id)}>
                 <ha-icon icon="mdi:close"></ha-icon>
               </button>
@@ -142,7 +142,7 @@ export class TimerDialog extends LitElement {
                 ${s.days_of_week ? formatDays(s.days_of_week, lang) : ''}
                 ${s.trigger_at ? formatTimeFromISO(s.trigger_at) : ''}
               </span>
-              <span class="action-text">${getActionLabel(s.action, lang)}</span>
+              <span class="action-text">${getActionLabel(s.action, lang, s.service ?? undefined)}</span>
               <button class="cancel-btn" @click=${() => this._cancelSchedule(s.id)}>
                 <ha-icon icon="mdi:close"></ha-icon>
               </button>

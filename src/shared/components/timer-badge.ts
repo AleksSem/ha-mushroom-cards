@@ -91,7 +91,14 @@ export class TimerBadge extends LitElement {
   }
 
   private get _actionClass(): string {
-    switch (this.schedule?.action) {
+    let action = this.schedule?.action;
+    if (action === 'custom' && this.schedule?.service) {
+      const parts = this.schedule.service.split('.');
+      if (parts.length === 2) {
+        action = parts[1];
+      }
+    }
+    switch (action) {
       case 'turn_on': return 'action-on';
       case 'turn_off': return 'action-off';
       case 'toggle': return 'action-toggle';
