@@ -1,6 +1,6 @@
 {
   "name": "ha-mushroom-cards",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Custom Lovelace cards for Home Assistant",
   "main": "custom_components/ha_mushroom_cards/ha-mushroom-cards.js",
   "scripts": {
