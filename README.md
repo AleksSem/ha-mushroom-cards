@@ -21,6 +21,7 @@ Additional custom Lovelace cards for [Mushroom](https://github.com/piitaya/lovel
   - [Timer Card](#timer-card-1)
   - [Entity Overrides](#entity-overrides)
   - [AQI Color Coding](#aqi-color-coding)
+- [Troubleshooting](#troubleshooting)
 - [Development](#development)
 - [Support](#support)
 
@@ -365,6 +366,26 @@ The PM2.5 stats row uses color coding based on air quality:
 | ≤ 150 | Unhealthy | Orange |
 | ≤ 250 | Very Unhealthy | Deep Orange |
 | > 250 | Hazardous | Red |
+
+## Troubleshooting
+
+### Cards show "Configuration error" intermittently
+
+The bundle must be loaded exactly once. The integration injects it automatically
+(`/ha_mushroom_cards/ha-mushroom-cards.js?v=<hash>`), so an extra entry in
+**Settings → Dashboards → Resources** makes the browser execute the bundle twice
+under two different URLs. Both copies then race to register the same custom
+element tags, and a stale cached copy can win — which is what renders the
+"Configuration error" card.
+
+1. Open **Settings → Dashboards → ⋮ → Resources** and delete any entry pointing at
+   `ha-mushroom-cards.js`. Versions 1.0.8+ remove such leftovers automatically on
+   startup.
+2. Restart Home Assistant, then reload the page once with an empty cache
+   (companion app: **Settings → Companion App → Debugging → Reset frontend cache**).
+3. Open the browser console: a single `HA-CARDS v<version>` banner means the
+   bundle is loaded once. A `Bundle already loaded` warning means a duplicate
+   resource is still configured.
 
 ## Development
 
